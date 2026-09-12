@@ -1,13 +1,35 @@
-// Based on: https://lodev.org/cgtutor/raycasting.html
-#include <time.h>
+/*
+Written by: Mihael Dimec
+Based on: https://lodev.org/cgtutor/raycasting.html 
+Copyright (c) 2004-2021, Lode Vandevenne
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+//#include <time.h>
 #include <math.h>
 
 #include "VGA.H"
 
 #define mapWidth 24
 #define mapHeight 24
-
-#define PI 3.1415926
 
 void interrupt (*oldirq0)(void);
 unsigned int old_divisor;
@@ -193,45 +215,45 @@ void game_draw(void)
 
   clear_vga(0x00);
 
-   for (x = 0; x < SCREEN_WIDTH; x++)
-   {
-	//calculate ray position and direction
-	cameraX = 2 * x / (double)SCREEN_WIDTH - 1; //x-coordinate in camera space
-	rayDirX = dirX + planeX * cameraX;
-	rayDirY = dirY + planeY * cameraX;
+  for (x = 0; x < SCREEN_WIDTH; x++)
+  {
+      //calculate ray position and direction
+      cameraX = 2 * x / (double)SCREEN_WIDTH - 1; //x-coordinate in camera space
+      rayDirX = dirX + planeX * cameraX;
+      rayDirY = dirY + planeY * cameraX;
 
-	//which box of the map we're in
-	mapX = (int)posX;
-	mapY = (int)posY;
+      //which box of the map we're in
+      mapX = (int)posX;
+      mapY = (int)posY;
 
-	//length of ray from one x or y-side to next x or y-side
-  deltaDistX = (rayDirX == 0) ? 1e30 : fabs(1.0 / rayDirX);
-  deltaDistY = (rayDirY == 0) ? 1e30 : fabs(1.0 / rayDirY);
+      //length of ray from one x or y-side to next x or y-side
+      deltaDistX = (rayDirX == 0) ? 1e30 : fabs(1.0 / rayDirX);
+      deltaDistY = (rayDirY == 0) ? 1e30 : fabs(1.0 / rayDirY);
 
 
-	hit = 0; //was there a wall hit?
+      hit = 0; //was there a wall hit?
 
-	//calculate step and initial sideDist
-	if (rayDirX < 0)
-	{
-	  stepX = -1;
-	  sideDistX = (posX - mapX) * deltaDistX;
-	}
-	else
-	{
-	  stepX = 1;
-	  sideDistX = (mapX + 1.0 - posX) * deltaDistX;
-	}
-	if (rayDirY < 0)
-	{
-	  stepY = -1;
-	  sideDistY = (posY - mapY) * deltaDistY;
-	}
-	else
-	{
-	  stepY = 1;
-	  sideDistY = (mapY + 1.0 - posY) * deltaDistY;
-	}
+      //calculate step and initial sideDist
+      if (rayDirX < 0)
+      {
+        stepX = -1;
+        sideDistX = (posX - mapX) * deltaDistX;
+      }
+      else
+      {
+        stepX = 1;
+        sideDistX = (mapX + 1.0 - posX) * deltaDistX;
+      }
+      if (rayDirY < 0)
+      {
+        stepY = -1;
+        sideDistY = (posY - mapY) * deltaDistY;
+      }
+      else
+      {
+        stepY = 1;
+        sideDistY = (mapY + 1.0 - posY) * deltaDistY;
+      }
 
       //perform DDA
       while (hit == 0)
@@ -295,8 +317,7 @@ void game_draw(void)
       }
 
       draw_rectangle(x, drawStart, 1, drawEnd - drawStart + 1, color);
-
-   }
+  }
 
 
   display();
@@ -308,8 +329,6 @@ void game_loop(void)
   is_playing = 1;
 
   // TODO Init game
-
-
 
   while (is_running && is_playing)
   { 
@@ -333,7 +352,7 @@ void game_loop(void)
 
 int main(void)
 {
-  srand((unsigned)time(NULL));
+  /* srand((unsigned)time(NULL)); */
   vga_setup();
   init_timer();
 
