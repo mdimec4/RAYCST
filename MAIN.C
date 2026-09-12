@@ -273,25 +273,25 @@ void game_draw(void)
 
       if (side == 0)
       {
-	switch(worldMap[mapX][mapY])
-	{
-	  case 1:  color = 12;  break; //red
-	  case 2:  color = 10;  break; //green
-	  case 3:  color = 9;   break; //blue
-	  case 4:  color = 15;  break; //white
-	  default: color = 14; break; //yellow
-	}
+        switch(worldMap[mapX][mapY])
+        {
+          case 1:  color = 12;  break; //red
+          case 2:  color = 10;  break; //green
+          case 3:  color = 9;   break; //blue
+          case 4:  color = 15;  break; //white
+          default: color = 14; break; //yellow
+        }
       }
       else
       {
-	switch(worldMap[mapX][mapY])
-	{
-	  case 1:  color = 4;  break; // red
-	  case 2:  color = 2;  break; //green
-	  case 3:  color = 1;   break; //blue
-	  case 4:  color = 7;  break; //white
-	  default: color = 6; break; //yellow
-	}
+        switch(worldMap[mapX][mapY])
+        {
+          case 1:  color = 4;  break; // red
+          case 2:  color = 2;  break; //green
+          case 3:  color = 1;   break; //blue
+          case 4:  color = 7;  break; //white
+          default: color = 6; break; //yellow
+        }
       }
 
       draw_rectangle(x, drawStart, 1, drawEnd - drawStart + 1, color);
