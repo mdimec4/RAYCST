@@ -205,8 +205,8 @@ void game_draw(void)
 	mapY = (int)posY;
 
 	//length of ray from one x or y-side to next x or y-side
-	deltaDistX = (rayDirX == 0) ? 1e30 : abs(1 / rayDirX);
-	deltaDistY = (rayDirY == 0) ? 1e30 : abs(1 / rayDirY);
+  deltaDistX = (rayDirX == 0) ? 1e30 : fabs(1.0 / rayDirX);
+  deltaDistY = (rayDirY == 0) ? 1e30 : fabs(1.0 / rayDirY);
 
 
 	hit = 0; //was there a wall hit?
@@ -254,8 +254,13 @@ void game_draw(void)
       }
 
 	    //Calculate distance projected on camera direction (Euclidean distance would give fisheye effect!)
-      if(side == 0) perpWallDist = (sideDistX - deltaDistX);
-      else          perpWallDist = (sideDistY - deltaDistY);
+      if (side == 0)
+        perpWallDist = (mapX - posX + (1 - stepX) / 2.0) / rayDirX;
+      else
+        perpWallDist = (mapY - posY + (1 - stepY) / 2.0) / rayDirY;
+
+      if (perpWallDist < 0.001)
+        perpWallDist = 0.001;
 
 	    //Calculate height of line to draw on screen
       lineHeight = (int)(SCREEN_HEIGHT / perpWallDist);
@@ -289,7 +294,7 @@ void game_draw(void)
 	}
       }
 
-      draw_rectangle(x, drawStart, 1, drawEnd - drawStart, color);
+      draw_rectangle(x, drawStart, 1, drawEnd - drawStart + 1, color);
 
    }
 
